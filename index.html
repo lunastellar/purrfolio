@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Purrfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..700,100;1,9..144,400..700,100&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: kawaii and gentle, with a real market board and real research underneath.
+   IDEA: a pastel anime stock exchange where every listing is a real shelter cat.
+   PICTURE: a sparkly-eyed chibi cat on a pastel candlestick chart, petals drifting; real charts below.
+   COLOUR and TYPE: one strawberry-milk family: blush, lavender, pink accent, lilac support, plum ink. Fraunces + Quicksand.
+   LAYOUT: ticker, hero, market, today's snapshot, research findings, how to help, method, footer. */
+:root{color-scheme:light dark;--bg:light-dark(#fcf6fa,#221b2a);--card:light-dark(#ffffff,#2c2436);--blush:light-dark(#f9e4ef,#3a2c44);--lav:light-dark(#efe7fb,#332a45);--pink:light-dark(#ec86ae,#ff9fc4);--lilac:light-dark(#9f86dc,#c6b2f5);--ink:light-dark(#4b3a59,#f7ecf4);--soft:light-dark(#8d7c99,#bcaecb);--grey:light-dark(#d9cde6,#5e5070);--line:light-dark(#f1dcea,#3d3249)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.6 Quicksand,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;text-wrap:balance;margin:0;font-family:Fraunces,Georgia,serif;font-weight:500;font-variation-settings:"SOFT" 100,"opsz" 96;letter-spacing:-.01em}
+h2{font-size:clamp(30px,4vw,46px)}h2 em,h1 em{color:var(--pink)}
+.band{padding:clamp(32px,4.5vw,72px) max(5vw,16px);position:relative}.wrap{max-width:1240px;margin:0 auto}
+.lede{max-width:62ch;color:var(--soft);margin:10px 0 0}.note{font-size:13px;color:var(--soft)}
+.num{font-family:Quicksand,sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
+.fig{position:relative;min-height:260px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+a{color:var(--lilac);font-weight:700}button{font:inherit}:focus-visible{outline:3px solid var(--lilac);outline-offset:2px}
+.spark{position:absolute;color:var(--pink);pointer-events:none;animation:twinkle 2.4s ease-in-out infinite}
+@keyframes twinkle{0%,100%{transform:scale(.4) rotate(0);opacity:.2}50%{transform:scale(1) rotate(90deg);opacity:1}}
+.reveal{opacity:0;transform:translateY(20px) scale(.97);transition:opacity .6s,transform .7s cubic-bezier(.3,1.5,.6,1)}.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding:14px max(5vw,16px)}
+.logo{font:500 27px Fraunces,serif;font-variation-settings:"SOFT" 100;text-decoration:none;color:var(--ink);display:flex;gap:8px;align-items:center}
+.logo em{color:var(--pink)}.logo svg{animation:bob 3s ease-in-out infinite}
+nav ul{display:flex;flex-wrap:wrap;gap:2px 20px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;color:var(--soft);padding:10px 0;display:inline-block;font-weight:600}nav ul a:hover{color:var(--pink)}
+.tape{overflow:hidden;background:linear-gradient(90deg,var(--blush),var(--lav),var(--blush));white-space:nowrap;border-block:2px dashed var(--line)}
+.tape div{display:inline-block;padding:10px 0;animation:roll 45s linear infinite}
+.tape span{font-size:15px}.tape b{color:var(--lilac)}.tape i{font-style:normal;color:var(--pink);font-weight:700}
+.tape s{text-decoration:none;display:inline-block;margin:0 22px;color:var(--pink);animation:spin 3s linear infinite}
+@keyframes roll{to{transform:translateX(-50%)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes bob{50%{transform:translateY(-4px)}}
+</style>
+<nav><a class="logo" href="#top"><svg width="28" height="28" viewBox="0 0 26 26" aria-hidden="true"><path d="M4 22V8l5 5h8l5-5v14z" fill="#4b3a59"/><circle cx="10" cy="16" r="1.6" fill="#fff"/><circle cx="16" cy="16" r="1.6" fill="#fff"/><path d="M7 20l4-3 4 1 5-5" stroke="#ec86ae" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>Purr<em>folio</em></a>
+<ul><li><a href="#market">Market</a></li><li><a href="#today">Today</a></li><li><a href="#research">Research</a></li><li><a href="#help">How to help</a></li></ul></nav>
+<div class="tape num" aria-hidden="true"><div id="tape"></div></div>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(38px,5.4vw,60px)}.hero h1 em{font-style:italic;background:linear-gradient(transparent 64%,var(--blush) 64%);padding:0 .1em}
+.hero p{max-width:34em;color:var(--soft)}
+.kpis{display:flex;flex-wrap:wrap;gap:12px 34px;margin-top:22px}.kpis div{font-size:13px;color:var(--soft)}
+.kpis strong{display:block;font:500 clamp(30px,3.2vw,38px) Fraunces,serif;font-variation-settings:"SOFT" 100;color:var(--pink)}
+.board{position:relative;overflow:hidden;background:linear-gradient(160deg,var(--lav),var(--blush));border-radius:30px;padding:20px;box-shadow:0 18px 40px -22px var(--pink)}
+.board header{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;position:relative;z-index:2}
+.board svg{width:100%;height:auto;display:block;position:relative;z-index:1}
+.bubble{position:absolute;z-index:3;right:40%;top:16%;background:var(--card);color:var(--ink);font:700 15px Quicksand,sans-serif;padding:8px 14px;border-radius:18px;box-shadow:0 6px 16px -8px var(--lilac);animation:pop 4s ease-in-out infinite}
+.bubble::after{content:"";position:absolute;right:-8px;bottom:8px;border:8px solid transparent;border-left-color:var(--card)}
+@keyframes pop{0%,100%{transform:scale(.9)}8%,92%{transform:scale(1)}}
+.petals{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.petals i{position:absolute;top:-20px;width:12px;height:9px;background:linear-gradient(135deg,#ffd6e6,#f7a8c8);border-radius:12px 0 12px 0;opacity:.85;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(var(--dx),720px) rotate(540deg)}}
+.kitty{animation:bob 3.6s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom}
+.tail{animation:swish 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:0 100%}@keyframes swish{50%{transform:rotate(-16deg)}}
+.eyes{animation:blink 4.5s infinite;transform-box:fill-box;transform-origin:center}@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+.happy{opacity:0}.board:hover .happy,.board.yay .happy{opacity:1}.board:hover .eyes,.board.yay .eyes{opacity:0}
+.paw{animation:wave 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}@keyframes wave{0%,100%{transform:rotate(0)}25%{transform:rotate(-22deg)}75%{transform:rotate(14deg)}}
+.earR{animation:twitch 6s infinite;transform-box:fill-box;transform-origin:bottom}@keyframes twitch{0%,88%,100%{transform:rotate(0)}91%{transform:rotate(12deg)}94%{transform:rotate(-4deg)}}
+#candles rect{transform-box:fill-box;transform-origin:bottom;animation:grow .8s cubic-bezier(.3,1.6,.6,1) both;animation-delay:calc(var(--i)*70ms)}@keyframes grow{from{transform:scaleY(0)}}
+@media(max-width:780px){.hero{grid-template-columns:1fr}}
+</style>
+<section class="band" id="top"><div class="wrap hero">
+<div><h1>The most overlooked asset on the market is <em>purring.</em></h1>
+<p>Purrfolio treats shelter cats like stocks, so the ones who've waited longest get noticed. Every cat on the board is a real cat waiting for a home, and every chart comes from more than a decade of real records from Austin, Texas's city animal shelter.</p>
+<div class="kpis" id="kpis"><div><strong>65,814</strong>cat stays analyzed</div><div><strong>+27%</strong>longer wait for black cats, 6 mo+</div><div><strong id="kAvail">240</strong><span id="kAvailLbl">real cats available today</span></div></div></div>
+<div class="board" id="board"><div class="petals" id="petals" aria-hidden="true"></div>
+<header><span class="num"><b style="color:var(--lilac)" id="fTick">$SHAM</b> · <span id="fName">Shamu</span></span><span class="num" style="color:var(--pink)">▲ Strong buy</span></header>
+<div class="bubble" id="bubble" aria-hidden="true">nya~</div>
+<svg id="hsvg" style="--fur:#2b2233" viewBox="0 0 480 300" role="img" aria-label="Illustration of a chibi cat with big sparkly eyes, waving from the top of a pastel candlestick chart">
+<g stroke="var(--line)" stroke-width="1.5"><path d="M20 260H470M20 200H470M20 140H470M20 80H470"/></g>
+<g id="candles"></g>
+<g transform="translate(296 40)"><g class="kitty">
+<ellipse cx="80" cy="200" rx="84" ry="10" fill="#4b3a59" opacity=".12"/>
+<path class="tail" d="M140 180c40-4 46-46 22-60" stroke="var(--fur)" stroke-width="13" fill="none" stroke-linecap="round"/>
+<path d="M24 200c-6-44 10-80 40-90h34c30 10 46 46 40 90z" fill="var(--fur)"/>
+<path class="bib" d="M58 200c0-40 10-64 23-70 13 6 23 30 23 70z" fill="#fffafc"/>
+<path d="M14 86L12 22l40 30z" fill="var(--fur)"/><path class="earR" d="M148 86l2-64-40 30z" fill="var(--fur)"/>
+<path d="M20 36l4 26 16-12zM142 36l-4 26-16-12z" fill="#f7a8c8"/>
+<ellipse cx="81" cy="80" rx="68" ry="58" fill="var(--fur)"/>
+<ellipse cx="81" cy="104" rx="26" ry="18" fill="#fffafc"/>
+<g class="eyes">
+<ellipse cx="54" cy="80" rx="15" ry="19" fill="#fff"/><ellipse cx="108" cy="80" rx="15" ry="19" fill="#fff"/>
+<ellipse cx="55" cy="82" rx="12" ry="16" fill="#b79cf0"/><ellipse cx="107" cy="82" rx="12" ry="16" fill="#b79cf0"/>
+<ellipse cx="55" cy="84" rx="7" ry="11" fill="#2b2233"/><ellipse cx="107" cy="84" rx="7" ry="11" fill="#2b2233"/>
+<circle cx="50" cy="75" r="4.5" fill="#fff"/><circle cx="102" cy="75" r="4.5" fill="#fff"/><circle cx="59" cy="90" r="2" fill="#fff"/><circle cx="111" cy="90" r="2" fill="#fff"/>
+</g>
+<g class="happy" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"><path d="M42 84q12-14 24 0M96 84q12-14 24 0"/></g>
+<g stroke="#f7a8c8" stroke-width="2.4" stroke-linecap="round"><path d="M30 104l5-6M37 106l5-6M44 108l5-6M114 108l5-6M121 106l5-6M128 104l5-6"/></g>
+<path d="M76 98h10l-5 5z" fill="#f7a8c8"/><path d="M73 106q4 5 8 0q4 5 8 0" stroke="#4b3a59" stroke-width="2" fill="none" stroke-linecap="round"/>
+<g class="paw"><ellipse cx="22" cy="140" rx="13" ry="17" fill="var(--fur)"/><ellipse cx="22" cy="134" rx="7" ry="6" fill="#f7a8c8"/></g>
+<ellipse cx="62" cy="200" rx="14" ry="8" fill="#fffafc"/><ellipse cx="100" cy="200" rx="14" ry="8" fill="#fffafc"/>
+</g></g>
+</svg>
+<p class="note" id="fNote" style="margin:6px 0 0;position:relative;z-index:2">Real listing: Shamu, 5½ yrs, black &amp; white, shelter ID 12086. 508 days waiting as of December 5, 2026, the longest of any cat at Austin Animal Center. Hover or tap to say hi.</p></div>
+</div></section>
+
+<style>
+.mhead{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:end;margin-bottom:26px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-weight:700}
+.seg button[aria-pressed=true]{background:var(--pink);color:#fff;border-color:var(--pink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:30px 18px;padding-top:14px}
+.card{position:relative;border-radius:26px;padding:20px;display:flex;flex-direction:column;gap:10px;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(140deg,var(--pink),var(--lilac)) border-box;border:2px solid transparent;box-shadow:0 12px 26px -18px var(--lilac);cursor:pointer;isolation:isolate;transition:transform .25s cubic-bezier(.3,1.6,.6,1)}
+.card::before,.card::after{content:"";position:absolute;top:-13px;width:30px;height:30px;background:linear-gradient(140deg,var(--pink),var(--lilac));clip-path:polygon(50% 0,100% 100%,0 100%);transition:transform .3s cubic-bezier(.3,1.8,.6,1);transform:translateY(10px) scale(.6);z-index:-1}
+.card::before{left:28px}.card::after{right:28px}
+.card:hover{transform:translateY(-4px)}.card:hover::before{transform:rotate(-10deg)}.card:hover::after{transform:rotate(10deg)}
+.card .top{display:flex;justify-content:space-between;gap:8px;align-items:start}
+.tick{font:700 17px Quicksand,sans-serif;color:var(--lilac);letter-spacing:.02em}.card:hover .tick{animation:wiggle .5s}@keyframes wiggle{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+.tag{font-size:12px;padding:4px 10px;border-radius:999px;white-space:nowrap;font-weight:700;position:relative;overflow:hidden}
+.sb{background:var(--pink);color:#fff}.sb::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.7) 50%,transparent 70%);transform:translateX(-100%);animation:shine 2.8s infinite}
+@keyframes shine{60%,100%{transform:translateX(100%)}}.b{background:var(--lav);color:var(--ink)}
+.card h3{font-size:25px;font-style:italic}.stats{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:13px;color:var(--soft)}
+.stats b{display:block;font:500 20px Fraunces,serif;font-variation-settings:"SOFT" 100;color:var(--ink);white-space:nowrap}
+.wait{height:10px;background:var(--blush);border-radius:5px;overflow:hidden}.wait div{height:100%;background:linear-gradient(90deg,var(--lilac),var(--pink));border-radius:5px;transform-origin:left;transform:scaleX(0);transition:transform 1.2s cubic-bezier(.3,1,.5,1) .3s}.in .wait div{transform:scaleX(1)}
+.coat{margin:0;font-size:14px;color:var(--soft)}.acts{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+.acts a,.acts button{min-height:40px;display:inline-flex;align-items:center;font-size:14px;font-weight:700;color:var(--lilac);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+.pop{position:fixed;pointer-events:none;color:var(--pink);font-size:18px;animation:burst .9s ease-out forwards;z-index:9}@keyframes burst{to{transform:translate(var(--dx),var(--dy)) scale(.3) rotate(180deg);opacity:0}}
+</style>
+<section class="band" id="market" style="background:var(--blush)"><div class="wrap">
+<div class="mhead"><div><h2>Today's <em>market</em></h2><p class="note" id="mNote" style="margin:8px 0 0;max-width:70ch">Real cats listed for adoption by Austin Animal Center, snapshot of December 5, 2026: the 12 who have waited longest of the 240 cats available. Days are counted from each cat's latest intake in the city's open data. Some may have found homes since; search the cat's name or ID on the shelter's site.</p></div>
+<div class="seg" role="group" aria-label="Sort listings"><button aria-pressed="true" data-s="days">Longest wait</button><button aria-pressed="false" data-s="age">Oldest age</button><button aria-pressed="false" data-s="name">A–Z</button></div></div>
+<div class="grid" id="cards"></div>
+<p class="note" id="copied" role="status" style="min-height:1.5em;margin-top:14px"></p>
+</div></section>
+
+<style>
+.snap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;margin-top:26px}
+.panel{background:var(--card);border-radius:26px;padding:22px;border:2px solid var(--line)}.panel h3{font-size:21px;margin-bottom:6px}
+.bars{display:grid;gap:9px;margin-top:12px}.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px}
+.bar>span:last-child{text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.track{height:20px;background:var(--blush);border-radius:999px;overflow:hidden}.track div{height:100%;background:var(--grey);border-radius:999px;transform-origin:left;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.3,1,.5,1)}.in .track div{transform:scaleX(1)}
+.bar.hl .track div{background:linear-gradient(90deg,var(--lilac),var(--pink))}.bar.hl{font-weight:700}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}.duo div{background:var(--lav);border-radius:20px;padding:16px;font-size:14px;color:var(--soft)}
+.duo strong{display:block;font:500 34px Fraunces,serif;font-variation-settings:"SOFT" 100;color:var(--ink)}
+@media(max-width:780px){.snap{grid-template-columns:1fr}}@media(max-width:480px){.bar{grid-template-columns:7em minmax(0,1fr) 3.6em}}
+</style>
+<section class="band" id="today"><div class="wrap">
+<h2>Who's waiting <em>right now</em></h2>
+<p class="lede" id="tLede">All 240 cats listed for adoption on December 5, 2026, matched to the city's live shelter records.</p>
+<div class="snap">
+<div class="panel reveal"><h3 id="tH3">How long the 240 cats have waited</h3><div class="bars" id="buckets"></div><p class="note" id="tNote" style="margin:12px 0 0">46 cats have waited 90 days or more; 15 have waited over six months.</p></div>
+<div class="panel reveal"><h3>Grown-up cats wait almost twice as long</h3>
+<div class="duo"><div><strong id="dA">59 days</strong><span id="dAl">median wait for the 99 cats aged 1 year and up</span></div><div><strong id="dK">32 days</strong><span id="dKl">median wait for the 141 kittens under 1 year</span></div></div>
+<p class="note" id="tSenior" style="margin:12px 0 0">Only 14 of today's 240 cats are seniors (7+), and every one of them is a strong case for a quiet, loving home.</p></div>
+</div></div></section>
+
+<style>
+#research{background:var(--lav)}
+.findings{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:24px;margin-top:28px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--soft);margin:6px 0}.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.so{margin:12px 0 0;padding:12px 14px;border-radius:16px;background:var(--blush);font-size:14px}.so b{color:var(--pink)}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:200px;margin-top:16px}
+.months div{display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:4px;font-size:12px;color:var(--soft)}
+.months span{width:100%;border-radius:10px 10px 4px 4px;background:var(--grey);transform-origin:bottom;transform:scaleY(0);transition:transform 1s cubic-bezier(.3,1.4,.6,1)}.in .months span{transform:scaleY(1)}
+.months .pk span{background:linear-gradient(var(--pink),var(--lilac))}.months b{font-size:12px;color:var(--ink)}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:24px}
+.chip{background:var(--card);border-radius:22px;padding:18px;border:2px solid var(--line)}.chip h3{font-size:19px;margin-bottom:6px}
+.chip .vs{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}.chip .vs strong{font:500 30px Fraunces,serif;font-variation-settings:"SOFT" 100;color:var(--pink)}.chip .vs span{color:var(--soft);font-size:14px}
+.chip p{margin:8px 0 0;font-size:14px;color:var(--soft)}
+.draw{stroke-dasharray:3000;stroke-dashoffset:3000;transition:stroke-dashoffset 2.2s ease}.in .draw{stroke-dashoffset:0}
+.method{margin-top:30px;max-width:72ch;color:var(--soft);font-size:15px}
+</style>
+<section class="band" id="research"><div class="wrap">
+<h2>What 11 years of data <em>says</em></h2>
+<p class="lede">Austin Animal Center records, October 2013 to May 2025. "Median wait" is the number of days until half the cats in a group were adopted. Except where noted, findings cover cats 6 months and older.</p>
+<div class="findings">
+<div class="panel reveal"><h3>Black cats wait longer, at every age</h3>
+<div class="legend"><span><i style="background:var(--pink)"></i>Solid black</span><span><i style="background:var(--grey)"></i>All other coats</span></div>
+<div class="fig"><svg id="dumb" role="img" aria-label="Median days to adoption: kittens 38 vs 34, young 25 vs 20, adults 35 vs 29, seniors 58 vs 38, black cats always longer."></svg></div>
+<p class="so"><b>So what:</b> senior black cats wait 58 days, 20 more than other seniors. They're the most overlooked group in the data.</p></div>
+<div class="panel reveal"><h3>Share of cats still waiting over time</h3>
+<div class="legend"><span><i style="background:var(--pink)"></i>Solid black (2,852 stays)</span><span><i style="background:var(--grey)"></i>All other coats (21,258)</span></div>
+<div class="fig"><svg id="surv" role="img" aria-label="At 30 days, 53% of black cats are still waiting versus 46% of other cats."></svg></div>
+<p class="so"><b>So what:</b> the gap opens in the first two weeks, when first impressions and photos matter most.</p></div>
+<div class="panel reveal"><h3>Summer is the hardest time to be a grown-up cat</h3><p class="note" style="margin:0">Median wait by the month an adult cat arrived</p>
+<div class="months" id="months"></div>
+<p class="so"><b>So what:</b> adult cats arriving in May wait 38 days, more than double January's 16. That's kitten season, when kittens get the attention.</p></div>
+<div class="panel reveal"><h3>Older cats wait longer</h3><p class="note" style="margin:0">Median wait by age</p><div class="bars" id="ages"></div>
+<p class="so"><b>So what:</b> cats 11 and older wait 48 days, more than three times as long as cats under a year.</p></div>
+<div class="panel reveal"><h3>Sick or hurt cats wait about twice as long</h3><p class="note" style="margin:0">Median wait by health when they arrived</p><div class="bars" id="health"></div>
+<p class="so"><b>So what:</b> a cat who arrives sick or injured waits 45 to 47 days, compared with 24 for a healthy one. Foster homes for recovering cats help most here.</p></div>
+<div class="panel reveal"><h3>Waits have gotten shorter</h3><p class="note" style="margin:0">Median wait by year a cat arrived, 2014–2024</p>
+<div class="fig" style="min-height:220px"><svg id="years" role="img" aria-label="Median wait fell from about 34 to 38 days in 2014 to 2016, spiked to 41 in 2020, and was 18 days in 2024."></svg></div>
+<p class="so"><b>So what:</b> waits fell from 34 days in 2014 to 18 in 2024, with a spike in 2020 during the pandemic. Progress is possible.</p></div>
+</div>
+<div class="panel reveal" style="margin-top:24px"><h3>Median wait by coat</h3><p class="note" style="margin:0">Siamese-style cats with darker faces and ears go fastest; solid black cats wait longest.</p><div class="bars" id="coats"></div></div>
+<div class="chips">
+<div class="chip reveal"><h3>Strays vs. surrendered pets</h3><div class="vs"><strong>29 vs 23</strong><span>days</span></div><p>Strays arrive with no history, so adopters know less about them. Good bios and photos can fill that gap.</p></div>
+<div class="chip reveal"><h3>Girls vs. boys</h3><div class="vs"><strong>29 vs 24</strong><span>days</span></div><p>Female cats waited about 5 days longer than males, even though their adoption rates were nearly the same.</p></div>
+<div class="chip reveal"><h3>Short hair vs. long hair</h3><div class="vs"><strong>28 vs 21</strong><span>days</span></div><p>Ordinary short-haired cats, the most common kind, wait a week longer than long-haired cats.</p></div>
+</div>
+<div class="method"><p><b>How this was measured.</b> Each outcome record was joined to the cat's most recent intake to get days in the shelter (65,814 stays). Wait times use a Kaplan–Meier estimate: cats who were transferred to rescues, died or left another way count as "still waiting" up to the day they left, so they don't skew the result. Cats returned to their owners were left out. The 2025 data stops in May, so the trend chart ends at 2024.</p>
+<p><b>What this can't show.</b> These are patterns, not proof of cause. The data has no photos or bios, so it can't separate coat color or age from how a cat was presented. Groups also overlap: for example, more black cats may be strays.</p></div>
+</div></section>
+
+<style>
+.helps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px;margin-top:28px}
+.help{background:var(--card);border-radius:26px;padding:22px;border:2px solid var(--line);display:flex;flex-direction:column;gap:8px;position:relative}
+.help .ic{width:46px;height:46px;border-radius:16px;background:linear-gradient(140deg,var(--blush),var(--lav));display:grid;place-items:center;color:var(--pink);font-size:22px}
+.help h3{font-size:21px}.help p{margin:0;color:var(--soft);font-size:15px}.help .why{font-size:13px;color:var(--lilac);font-weight:700}
+.help ul{margin:0;padding-left:18px;color:var(--soft);font-size:15px}.help a{font-size:15px}
+.local{margin-top:24px;background:linear-gradient(140deg,var(--lav),var(--blush));border-radius:26px;padding:24px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:center}
+.local h3{font-size:24px}.local p{margin:6px 0 0;color:var(--soft)}
+@media(max-width:700px){.local{grid-template-columns:1fr}}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--soft);background:var(--blush)}
+</style>
+<section class="band" id="help"><div class="wrap">
+<h2>Ways to make a <em>smart investment</em></h2>
+<p class="lede">Each idea is matched to what the data shows. Links go to Austin Animal Center, home of every cat on the board, plus a Bay Area option at the end.</p>
+<div class="helps">
+<div class="help reveal"><div class="ic">✦</div><h3>Adopt a long-timer</h3><p>Ask for the cats who've waited longest, especially black cats, seniors and grown-ups. Every cat on the board above is real and was listed as available on <span id="hDate">December 5, 2026</span>.</p><span class="why">Data: black seniors wait 58 days</span><a href="https://adopt.adopets.com/shelter/austin-animal-center">See Austin's adoptable cats</a></div>
+<div class="help reveal"><div class="ic">♡</div><h3>Foster a cat who's healing</h3><p>Austin asks fosters for at least 2 weeks. It most needs quiet homes for cats recovering from illness, injury or surgery, especially homes with no other pets.</p><span class="why">Data: sick or hurt cats wait about twice as long</span><a href="https://www.austintexas.gov/services/foster-pet">Read about fostering</a></div>
+<div class="help reveal"><div class="ic">✿</div><h3>Adopt an adult in summer</h3><p>If you're adopting between April and July, consider a grown-up cat. Kittens flood shelters then, and adults get passed over.</p><span class="why">Data: May arrivals wait 38 days vs 16 in January</span><a href="https://adopt.adopets.com/shelter/austin-animal-center">Filter for adult cats</a></div>
+<div class="help reveal"><div class="ic">❀</div><h3>Volunteer with shy cats</h3><p>Austin's Cat Enrichment &amp; Adoption volunteers give attention to shy cats, keep kennels clean, play with kittens and help visitors meet cats. It asks for 6 hours a month.</p><span class="why">Data: the black-cat gap opens in the first two weeks</span><a href="https://www.austintexas.gov/animal-services/volunteer">See volunteer roles</a></div>
+<div class="help reveal"><div class="ic">✧</div><h3>Lend a skill: photos and bios</h3><p>Strays come with no story. If you're good with a camera or words, offer to photograph long-stay cats or write their bios. Ask the shelter first how they'd like help.</p><span class="why">Data: strays wait 29 days vs 23 for surrendered pets</span><a href="https://www.austintexas.gov/animal-services/volunteer">Contact the volunteer team</a></div>
+<div class="help reveal"><div class="ic">☆</div><h3>Send something from the wish list</h3><ul><li>Treats, canned or dry food</li><li>Washable, durable toys</li><li>Bedding, towels and blankets</li><li>Carriers and crates</li></ul><a href="https://www.austintexas.gov/animal-services/support-austin-animal-services">See donation options and wish list</a></div>
+<div class="help reveal"><div class="ic">✚</div><h3>Give toward medical care</h3><p>Austin says donations make the extensive medical care for injured animals possible. A recurring gift, even a small one, helps the cats who wait longest because they arrived sick or hurt.</p><span class="why">Data: injured cats wait 47 days vs 24</span><a href="https://www.austintexas.gov/animal-services/support-austin-animal-services">Make a donation</a></div>
+<div class="help reveal"><div class="ic">✉</div><h3>Share one cat today</h3><p>Use the "Copy a share message" button on any card above, and post it to your stories or a group chat. One share can reach the person who's been looking for exactly that cat.</p><span class="why" id="h90">Data: 46 cats have waited 90+ days</span></div>
+</div>
+<div class="local reveal"><div><h3>In the Bay Area?</h3><p>Tri-City Animal Shelter, run by Fremont's police department, cares for animals from Fremont, Newark and Union City at 1950 Stevenson Blvd, Fremont. Ask which of their cats have waited longest, or about fostering and donating.</p></div>
+<div><a href="https://www.fremont.gov/government/departments/animal-services/tri-city/animal-shelter/adopt">Tri-City Animal Shelter adoptions</a></div></div>
+</div></section>
+<footer><div class="wrap">Built by Kavya Kamath · Data: City of Austin Open Data Portal, Austin Animal Center Intakes and Outcomes (Oct 2013 – May 2025, and May 2025 – Dec 2026); adoptable listings from Austin Animal Center's adoption page. Board last updated <span id="fDate">December 5, 2026</span>, refreshed daily. Not investment advice; cats are not securities.</div></footer>
+
+<script>
+{
+const SNAP={"updated":"2026-12-05","checked":true,"available":240,"cats":[{"id":"12086","n":"Shamu","days":508,"age":5.6,"sex":"Male","coat":"Black & white"},{"id":"13380","n":"Yerba","days":486,"age":1.7,"sex":"Male","coat":"Brown tabby"},{"id":"18166","n":"Persephone","days":379,"age":3,"sex":"Female","coat":"Black & white, long hair"},{"id":"21216","n":"Chili","days":302,"age":3.8,"sex":"Female","coat":"Black tortoiseshell"},{"id":"21837","n":"Bee","days":286,"age":1.8,"sex":"Female","coat":"Brown tabby"},{"id":"22193","n":"Sampson","days":278,"age":2.8,"sex":"Male","coat":"Brown tabby & white"},{"id":"23790","n":"Wyatt","days":245,"age":1.7,"sex":"Male","coat":"White & black"},{"id":"23926","n":"Cinnamon","days":242,"age":3.1,"sex":"Female","coat":"Brown tabby"},{"id":"24136","n":"Cassia","days":237,"age":1.7,"sex":"Female","coat":"Apricot, long hair"},{"id":"25698","n":"Julius","days":210,"age":1.6,"sex":"Male","coat":"Orange tabby"},{"id":"26048","n":"Athena","days":192,"age":4.5,"sex":"Female","coat":"Gray tabby"},{"id":"26050","n":"Luna","days":192,"age":4.5,"sex":"Female","coat":"Black tortoiseshell"}],"buckets":[["Under 30 days",83],["30–89 days",111],["90–179 days",31],["180+ days",15]],"adult":{"n":99,"med":59},"kitten":{"n":141,"med":32},"seniors":14};
+let cats=[];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tk=c=>c.n.replace(/[^A-Za-z]/g,'').slice(0,4).toUpperCase();const rate=d=>d>=200?'Strong buy':'Buy';
+let h='';for(let i=0;i<12;i++){const x=30+i*22,base=250-i*11-(i%3)*6,top=base-24-(i%4)*5,up=i%4!==2;h+=`<line x1="${x+6}" x2="${x+6}" y1="${top-8}" y2="${base+8}" stroke="var(--grey)" stroke-width="2"/><rect style="--i:${i}" x="${x}" y="${top}" width="12" height="${base-top}" rx="6" fill="${up?'var(--pink)':'var(--lilac)'}" opacity=".8"/>`}
+document.getElementById('candles').innerHTML=h;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+const watch=()=>document.querySelectorAll('.reveal:not(.in)').forEach(el=>calm?el.classList.add('in'):io.observe(el));
+const render=k=>{const L=[...cats].sort((a,b)=>k==='name'?a.n.localeCompare(b.n):b[k]-a[k]);
+document.getElementById('cards').innerHTML=L.map((c,i)=>`<article class="card reveal" style="transition-delay:${(i%4)*80}ms" data-id="${esc(c.id)}"><div class="top"><span class="tick">$${esc(tk(c))}</span><span class="tag ${rate(c.days)==='Strong buy'?'sb':'b'}">${rate(c.days)}</span></div><h3>${esc(c.n)}</h3>
+<div class="stats"><div>Days waiting<b>${c.days}</b></div><div>Age<b>${c.age==null?'Unknown':c.age+' yrs'}</b></div><div>Sex<b>${esc(c.sex)}</b></div><div>Shelter ID<b>${esc(c.id)}</b></div></div>
+<div class="wait"><div style="width:${Math.min(100,c.days/510*100)}%"></div></div><p class="coat">${esc(c.coat)}</p>
+<div class="acts"><a href="https://adopt.adopets.com/shelter/austin-animal-center">Meet ${esc(c.n)}</a><button type="button" class="share" data-id="${esc(c.id)}">Copy a share message</button></div></article>`).join('');watch()};
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));render(b.dataset.s)}));
+const out=document.getElementById('copied');
+const burst=(x,y,n=10)=>{if(calm)return;for(let k=0;k<n;k++){const p=document.createElement('span');p.className='pop';p.textContent=k%2?'♡':'✦';p.style.left=x+'px';p.style.top=y+'px';const a=k/n*Math.PI*2;p.style.setProperty('--dx',Math.cos(a)*56+'px');p.style.setProperty('--dy',Math.sin(a)*56+'px');document.body.appendChild(p);setTimeout(()=>p.remove(),950)}};
+document.getElementById('cards').addEventListener('click',async ev=>{const sh=ev.target.closest('.share');if(sh){const c=cats.find(x=>x.id===sh.dataset.id);const msg=`${c.n} has been waiting ${c.days} days for a home at Austin Animal Center (shelter ID ${c.id}). ${c.age==null?'':c.age+' years old, '}${c.coat.toLowerCase()}. Meet them: https://adopt.adopets.com/shelter/austin-animal-center`;try{await navigator.clipboard.writeText(msg);out.textContent=`Copied a share message for ${c.n}.`}catch(e){out.textContent=msg}burst(ev.clientX,ev.clientY,12);return}
+if(ev.target.closest('a'))return;if(ev.target.closest('.card'))burst(ev.clientX,ev.clientY)});
+const board=document.getElementById('board'),bub=document.getElementById('bubble');let lines=['nya~','pick me!','strong buy ✦','*purrs*','adopt me?'];let li=0;
+if(!calm)setInterval(()=>{li=(li+1)%lines.length;bub.textContent=lines[li]},4000);
+board.addEventListener('click',ev=>{board.classList.add('yay');bub.textContent='yay~!';burst(ev.clientX,ev.clientY,14);setTimeout(()=>board.classList.remove('yay'),1500)});
+if(!calm){const pt=document.getElementById('petals');for(let i=0;i<14;i++){const e=document.createElement('i');e.style.left=(i*7.5)+'%';e.style.setProperty('--dx',((i%2?1:-1)*(40+i*6))+'px');e.style.animationDuration=(7+(i%5)*1.6)+'s';e.style.animationDelay=(-i*0.9)+'s';e.style.transform=`scale(${.7+(i%3)*.25})`;pt.appendChild(e)}
+for(const sec of ['top','market','research','help']){const el=document.getElementById(sec);for(let i=0;i<4;i++){const s=document.createElement('span');s.className='spark';s.textContent='✦';s.setAttribute('aria-hidden','true');s.style.left=[4,93,12,86][i]+'%';s.style.top=[10,16,82,70][i]+'%';s.style.fontSize=(10+i*4)+'px';s.style.animationDelay=(i*0.6)+'s';el.appendChild(s)}}
+
+let last=0;if(matchMedia('(pointer:fine)').matches)document.getElementById('top').addEventListener('pointermove',e=>{const now=performance.now();if(now-last<70)return;last=now;const p=document.createElement('span');p.className='pop';p.textContent='✦';p.style.fontSize='11px';p.style.left=e.clientX+'px';p.style.top=e.clientY+'px';p.style.setProperty('--dx',(Math.random()*20-10)+'px');p.style.setProperty('--dy','18px');document.body.appendChild(p);setTimeout(()=>p.remove(),900)})}
+const rows=(id,data,max,unit,hl)=>{document.getElementById(id).innerHTML=data.map(d=>`<div class="bar${hl(d)?' hl':''}"><span>${d[0]}</span><span class="track"><div style="width:${d[1]/max*100}%"></div></span><span>${d[1]}${unit}</span></div>`).join('')};
+rows('ages',[["Under 1 yr",14],["1–2 yrs",28],["3–4 yrs",27],["5–7 yrs",32],["8–10 yrs",39],["11+ yrs",48]],50,' d',d=>d[0]==='11+ yrs');
+rows('health',[["Healthy",24],["Sick",45],["Injured",47]],50,' d',d=>d[0]!=='Healthy');
+rows('coats',[["Solid black",33],["Black & white",30],["Black mix",30],["Calico / tortie",28],["Brown tabby",27],["Gray / blue",25],["Orange / cream",25],["White",24],["Pointed",16]],35,' d',d=>d[0]==='Solid black');
+const mo=[16,18,22,29,38,34,33,27,29,30,31,21],mn='JFMAMJJASOND';
+document.getElementById('months').innerHTML=mo.map((v,i)=>`<div class="${i>=3&&i<=6?'pk':''}"><b>${v}</b><span style="height:${v/40*100}%;transition-delay:${i*60}ms"></span>${mn[i]}</div>`).join('');
+const ages=[["Kitten (<6 mo)","Kitten",38,34],["Young (6 mo–2 yr)","Young",25,20],["Adult (2–7 yr)","Adult",35,29],["Senior (7+ yr)","Senior",58,38]];
+const dumb=document.getElementById('dumb');
+const drawDumb=()=>{const W=dumb.clientWidth,H=dumb.clientHeight,small=W<520,L=small?64:130,R=28,T=10,B=30,max=65,x=v=>L+(W-L-R)*v/max,rh=(H-T-B)/ages.length;let s='';
+for(const v of [0,20,40,60]){s+=`<line x1="${x(v)}" x2="${x(v)}" y1="${T}" y2="${H-B}" stroke="var(--line)" stroke-width="1.5"/><text x="${x(v)}" y="${H-10}" font-size="12" text-anchor="middle" fill="var(--soft)">${v}${v===60?' days':''}</text>`}
+ages.forEach((a,i)=>{const y=T+rh*i+rh/2;s+=`<text x="0" y="${y+4}" font-size="13" fill="var(--ink)">${small?a[1]:a[0]}</text><line x1="${x(a[3])}" x2="${x(a[2])}" y1="${y}" y2="${y}" stroke="var(--grey)" stroke-width="5" stroke-linecap="round"/><circle cx="${x(a[3])}" cy="${y}" r="8" fill="var(--grey)"/><circle cx="${x(a[2])}" cy="${y}" r="9" fill="var(--pink)"/><text x="${x(a[2])+14}" y="${y+4}" font-size="13" font-weight="700" fill="var(--pink)">${a[2]}</text><text x="${x(a[3])-13}" y="${y+4}" font-size="12" text-anchor="end" fill="var(--soft)">${a[3]}</text>`});dumb.innerHTML=s};
+const ro1=new ResizeObserver(drawDumb);ro1.observe(dumb);
+const bk=[[0,1],[7,.854],[14,.711],[21,.637],[30,.527],[45,.405],[60,.336],[90,.199],[120,.138],[180,.063]],ot=[[0,1],[7,.811],[14,.659],[21,.558],[30,.457],[45,.343],[60,.266],[90,.159],[120,.107],[180,.06]];
+const surv=document.getElementById('surv');
+const drawSurv=()=>{const W=surv.clientWidth,H=surv.clientHeight,L=44,R=16,T=10,B=30,x=d=>L+(W-L-R)*d/180,y=p=>T+(H-T-B)*(1-p);let s='';
+for(const p of [0,.25,.5,.75,1]){s+=`<line x1="${L}" x2="${W-R}" y1="${y(p)}" y2="${y(p)}" stroke="var(--line)" stroke-width="1.5"/><text x="${L-8}" y="${y(p)+4}" font-size="12" text-anchor="end" fill="var(--soft)">${p*100}%</text>`}
+for(const d of (W<520?[0,90,180]:[0,30,60,90,120,150,180])){s+=`<text x="${x(d)}" y="${H-10}" font-size="12" text-anchor="middle" fill="var(--soft)">${d}${d===180?' d':''}</text>`}
+const path=a=>a.map((p,i)=>i?`H${x(p[0]).toFixed(1)}V${y(p[1]).toFixed(1)}`:`M${x(p[0])},${y(p[1])}`).join('');
+s+=`<path class="draw" d="${path(ot)}" fill="none" stroke="var(--grey)" stroke-width="3.5"/><path class="draw" d="${path(bk)}" fill="none" stroke="var(--pink)" stroke-width="3.5" stroke-linecap="round"/>`;
+s+=`<line x1="${x(30)}" x2="${x(30)}" y1="${y(.527)}" y2="${y(.457)}" stroke="var(--ink)" stroke-dasharray="3 3"/><text x="${x(30)+8}" y="${y(.62)}" font-size="12" fill="var(--ink)">Day 30: 53% vs 46% still waiting</text>`;surv.innerHTML=s};
+const ro2=new ResizeObserver(drawSurv);ro2.observe(surv);
+const yr=[[2014,34],[2015,38],[2016,37],[2017,28],[2018,28],[2019,33],[2020,41],[2021,18],[2022,20],[2023,24],[2024,18]];
+const ys=document.getElementById('years');
+const drawYears=()=>{const W=ys.clientWidth,H=ys.clientHeight,L=34,R=20,T=16,B=28,x=i=>L+(W-L-R)*i/(yr.length-1),y=v=>T+(H-T-B)*(1-v/45);let s='';
+for(const v of [0,15,30,45]){s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" stroke-width="1.5"/><text x="${L-6}" y="${y(v)+4}" font-size="12" text-anchor="end" fill="var(--soft)">${v}</text>`}
+const step=W<520?5:2;yr.forEach((d,i)=>{if(i%step===0||i===yr.length-1)s+=`<text x="${x(i)}" y="${H-8}" font-size="12" text-anchor="middle" fill="var(--soft)">${d[0]}</text>`});
+s+=`<path class="draw" d="${yr.map((d,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${y(d[1]).toFixed(1)}`).join('')}" fill="none" stroke="var(--pink)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+yr.forEach((d,i)=>{s+=`<circle cx="${x(i)}" cy="${y(d[1])}" r="${d[0]===2020||d[0]===2024?6:4}" fill="${d[0]===2020?'var(--lilac)':'var(--pink)'}"/>`});
+const i20=6,i24=10;s+=`<text x="${x(i20)}" y="${y(41)-10}" font-size="12" text-anchor="middle" fill="var(--ink)">2020: 41</text><text x="${x(i24)-6}" y="${y(18)-12}" font-size="12" text-anchor="end" fill="var(--ink)">2024: 18</text>`;ys.innerHTML=s};
+const ro3=new ResizeObserver(drawYears);ro3.observe(ys);
+
+const fmtDate=d=>{const [y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})};
+const furOf=c=>{const t=c.toLowerCase();return /^black|tortoise/.test(t)?'#2b2233':/orange|apricot|cream|flame/.test(t)?'#f2a971':/brown/.test(t)?'#8b6b58':/gr[ae]y|blue|silver|smoke/.test(t)?'#9d93ab':/^white/.test(t)?'#efe6ee':/calico/.test(t)?'#d8955f':'#7d6e8a'};
+const T=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};
+const init=D=>{cats=D.cats;const day=fmtDate(D.updated),A=D.available,f=cats[0];
+const what=D.checked?'listed for adoption by Austin Animal Center':'in Austin Animal Center\'s care';
+const tape=cats.map(c=>`<span><b>$${esc(tk(c))}</b> ${c.days}d <i>▲ ${rate(c.days)}</i></span><s>✦</s>`).join('');document.getElementById('tape').innerHTML=tape+tape;
+T('kAvail',A);T('kAvailLbl',D.checked?'real cats available today':'real cats in the shelter\'s care today');
+if(f){T('fTick','$'+tk(f));T('fName',f.n);const sv=document.getElementById('hsvg');sv.style.setProperty('--fur',furOf(f.coat));sv.querySelector('.bib').style.display=/white/i.test(f.coat)?'':'none';
+T('fNote',`Real listing: ${f.n}, ${f.age==null?'age unknown':f.age+' yrs'}, ${f.coat.toLowerCase()}, shelter ID ${f.id}. ${f.days} days waiting as of ${day}, the longest of any cat ${D.checked?'available':'in care'} at Austin Animal Center. Hover or tap to say hi.`);lines.splice(2,0,f.days+' days...')}
+T('mNote',`Real cats ${what}, updated ${day}: the ${cats.length} who have waited longest of the ${A} cats. Days are counted from each cat's latest intake in the city's open data. Some may have found homes since; search the cat's name or ID on the shelter's site.`);
+T('tLede',`All ${A} cats ${what} on ${day}, matched to the city's live shelter records.`);T('tH3',`How long the ${A} cats have waited`);
+const b=D.buckets,o90=b[2][1]+b[3][1];T('tNote',`${o90} cats have waited 90 days or more; ${b[3][1]} have waited over six months.`);
+rows('buckets',b,Math.max(...b.map(x=>x[1])),' cats',d=>d[0]==='180+ days'||d[0]==='90–179 days');
+T('dA',D.adult.med+' days');T('dAl',`median wait for the ${D.adult.n} cats aged 1 year and up`);T('dK',D.kitten.med+' days');T('dKl',`median wait for the ${D.kitten.n} kittens under 1 year`);
+T('tSenior',`Only ${D.seniors} of today's ${A} cats are seniors (7+), and every one of them is a strong case for a quiet, loving home.`);
+T('hDate',day);T('fDate',day);T('h90',`Data: ${o90} cats have waited 90+ days`);
+render('days');
+if(!calm)document.querySelectorAll('#kpis strong').forEach(el=>{const t=el.textContent,m=t.match(/[\d,]+/);if(!m)return;const n=+m[0].replace(/,/g,''),t0=performance.now();const step=now=>{const k=Math.min(1,(now-t0)/1500),v=Math.round(n*(1-Math.pow(1-k,3)));el.textContent=t.replace(m[0],v.toLocaleString());if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+};
+fetch('data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(init).catch(()=>init(SNAP));
+watch();
+}
+</script>
+</body>
+</html>

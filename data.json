@@ -1,0 +1,130 @@
+{
+ "updated": "2026-12-05",
+ "checked": true,
+ "available": 240,
+ "cats": [
+  {
+   "id": "12086",
+   "n": "Shamu",
+   "days": 508,
+   "age": 5.6,
+   "sex": "Male",
+   "coat": "Black & white"
+  },
+  {
+   "id": "13380",
+   "n": "Yerba",
+   "days": 486,
+   "age": 1.7,
+   "sex": "Male",
+   "coat": "Brown tabby"
+  },
+  {
+   "id": "18166",
+   "n": "Persephone",
+   "days": 379,
+   "age": 3,
+   "sex": "Female",
+   "coat": "Black & white, long hair"
+  },
+  {
+   "id": "21216",
+   "n": "Chili",
+   "days": 302,
+   "age": 3.8,
+   "sex": "Female",
+   "coat": "Black tortoiseshell"
+  },
+  {
+   "id": "21837",
+   "n": "Bee",
+   "days": 286,
+   "age": 1.8,
+   "sex": "Female",
+   "coat": "Brown tabby"
+  },
+  {
+   "id": "22193",
+   "n": "Sampson",
+   "days": 278,
+   "age": 2.8,
+   "sex": "Male",
+   "coat": "Brown tabby & white"
+  },
+  {
+   "id": "23790",
+   "n": "Wyatt",
+   "days": 245,
+   "age": 1.7,
+   "sex": "Male",
+   "coat": "White & black"
+  },
+  {
+   "id": "23926",
+   "n": "Cinnamon",
+   "days": 242,
+   "age": 3.1,
+   "sex": "Female",
+   "coat": "Brown tabby"
+  },
+  {
+   "id": "24136",
+   "n": "Cassia",
+   "days": 237,
+   "age": 1.7,
+   "sex": "Female",
+   "coat": "Apricot, long hair"
+  },
+  {
+   "id": "25698",
+   "n": "Julius",
+   "days": 210,
+   "age": 1.6,
+   "sex": "Male",
+   "coat": "Orange tabby"
+  },
+  {
+   "id": "26048",
+   "n": "Athena",
+   "days": 192,
+   "age": 4.5,
+   "sex": "Female",
+   "coat": "Gray tabby"
+  },
+  {
+   "id": "26050",
+   "n": "Luna",
+   "days": 192,
+   "age": 4.5,
+   "sex": "Female",
+   "coat": "Black tortoiseshell"
+  }
+ ],
+ "buckets": [
+  [
+   "Under 30 days",
+   83
+  ],
+  [
+   "30–89 days",
+   111
+  ],
+  [
+   "90–179 days",
+   31
+  ],
+  [
+   "180+ days",
+   15
+  ]
+ ],
+ "adult": {
+  "n": 99,
+  "med": 59
+ },
+ "kitten": {
+  "n": 141,
+  "med": 32
+ },
+ "seniors": 14
+}

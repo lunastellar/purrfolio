@@ -1,0 +1,73 @@
+name: Daily board update
+
+on:
+  schedule:
+    - cron: "17 13 * * *"   # every day at 13:17 UTC (about 5:17 a.m. in California)
+  workflow_dispatch:         # lets you run it by hand from the Actions tab
+  push:
+    branches: [main]         # republish the site whenever you change it
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: daily-update
+  cancel-in-progress: false
+
+jobs:
+  update-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        if: github.event_name != 'push'
+        with:
+          python-version: "3.12"
+
+      - name: Install the headless browser
+        if: github.event_name != 'push'
+        run: |
+          pip install playwright==1.48.0
+          python -m playwright install --with-deps chromium
+
+      - name: Read today's adoptable cats from the shelter's adoption page
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: python scripts/adoptable.py
+
+      - name: Refresh the board from Austin's open data
+        if: github.event_name != 'push'
+        run: python scripts/update.py
+
+      - name: Save changes
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "purrfolio-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json
+          [ -f adoptable_ids.json ] && git add adoptable_ids.json
+          if git diff --cached --quiet; then
+            echo "Nothing changed today."
+          else
+            git commit -m "Daily board update: $(date -u +%Y-%m-%d)"
+            git push
+          fi
+
+      - name: Gather the site files
+        run: |
+          mkdir -p _site
+          cp index.html data.json _site/
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
