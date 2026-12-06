@@ -1,7 +1,7 @@
 {
  "updated": "2026-12-05",
  "checked": true,
- "available": 199,
+ "available": 259,
  "cats": [
   {
    "id": "12086",
@@ -10,6 +10,14 @@
    "age": 5.6,
    "sex": "Male",
    "coat": "Black & white"
+  },
+  {
+   "id": "13380",
+   "n": "Yerba",
+   "days": 486,
+   "age": 1.7,
+   "sex": "Male",
+   "coat": "Brown tabby"
   },
   {
    "id": "18166",
@@ -36,6 +44,14 @@
    "coat": "Black tortoiseshell"
   },
   {
+   "id": "21837",
+   "n": "Bee",
+   "days": 286,
+   "age": 1.8,
+   "sex": "Female",
+   "coat": "Brown tabby"
+  },
+  {
    "id": "22193",
    "n": "Sampson",
    "days": 278,
@@ -50,6 +66,14 @@
    "age": 1.7,
    "sex": "Male",
    "coat": "White & black"
+  },
+  {
+   "id": "23926",
+   "n": "Cinnamon",
+   "days": 242,
+   "age": 3.1,
+   "sex": "Female",
+   "coat": "Brown tabby"
   },
   {
    "id": "24136",
@@ -74,57 +98,33 @@
    "age": 1.6,
    "sex": "Male",
    "coat": "Orange tabby"
-  },
-  {
-   "id": "26048",
-   "n": "Athena",
-   "days": 192,
-   "age": 4.5,
-   "sex": "Female",
-   "coat": "Grey tabby"
-  },
-  {
-   "id": "26050",
-   "n": "Luna",
-   "days": 192,
-   "age": 4.5,
-   "sex": "Female",
-   "coat": "Black tortoiseshell"
-  },
-  {
-   "id": "26849",
-   "n": "Sebastian",
-   "days": 191,
-   "age": 0.7,
-   "sex": "Male",
-   "coat": "White & blue"
   }
  ],
  "buckets": [
   [
    "Under 30 days",
-   82
+   95
   ],
   [
    "30–89 days",
-   79
+   115
   ],
   [
    "90–179 days",
-   23
+   31
   ],
   [
    "180+ days",
-   15
+   18
   ]
  ],
  "adult": {
-  "n": 76,
-  "med": 45
+  "n": 105,
+  "med": 58
  },
  "kitten": {
-  "n": 123,
-  "med": 30
+  "n": 154,
+  "med": 32
  },
- "seniors": 12
+ "seniors": 14
 }
