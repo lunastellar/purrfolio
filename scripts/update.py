@@ -109,6 +109,16 @@ def compute(intakes, outcomes, now, adoptable=None):
     }
 
 
+def compute_all(intakes, outcomes, now):
+    """All cats in care, longest wait first (no top-N cut)."""
+    global TOP_N
+    keep, TOP_N = TOP_N, 10**6
+    try:
+        return compute(intakes, outcomes, now, None)["cats"]
+    finally:
+        TOP_N = keep
+
+
 def load_adoptable(now):
     p = ROOT / "adoptable_ids.json"
     if not p.exists():
@@ -122,11 +132,18 @@ def load_adoptable(now):
 
 def main():
     now = datetime.now(timezone.utc).astimezone(AUSTIN)
+    candidates_only = "--candidates" in sys.argv
     try:
         intakes = fetch(INTAKES, "animal_id,source_date,name_at_intake,sex,primary_breed,primary_color,secondary_color,date_of_birth")
         outcomes = fetch(OUTCOMES, "animal_id,outcome_date")
     except Exception as e:  # keep yesterday's board rather than publish a broken one
         print(f"Could not reach the open data portal: {e}", file=sys.stderr)
+        return 0
+    if candidates_only:
+        # Every cat still in the shelter's care, longest wait first, for adoptable.py to check one by one.
+        allcats = compute_all(intakes, outcomes, now)
+        (ROOT / "candidates.json").write_text(json.dumps([c["id"] for c in allcats]) + "\n")
+        print(f"{len(allcats)} cats in care written as candidates.")
         return 0
     adoptable = load_adoptable(now)
     result = compute(intakes, outcomes, now, adoptable)

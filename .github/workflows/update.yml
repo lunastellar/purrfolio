@@ -19,7 +19,7 @@ concurrency:
 jobs:
   update-and-publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -37,7 +37,12 @@ jobs:
           pip install playwright==1.48.0
           python -m playwright install --with-deps chromium
 
-      - name: Read today's adoptable cats from the shelter's adoption page
+      - name: List every cat in the shelter's care
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: python scripts/update.py --candidates
+
+      - name: Check which of them are listed for adoption today
         if: github.event_name != 'push'
         continue-on-error: true
         run: python scripts/adoptable.py
