@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "checked": true,
- "available": 257,
+ "available": 256,
  "cats": [
   {
    "id": "12086",
    "n": "Shamu",
-   "days": 510,
+   "days": 511,
    "age": 5.6,
    "sex": "Male",
    "coat": "Black & white"
@@ -14,7 +14,7 @@
   {
    "id": "13380",
    "n": "Yerba",
-   "days": 488,
+   "days": 489,
    "age": 1.7,
    "sex": "Male",
    "coat": "Brown tabby"
@@ -22,7 +22,7 @@
   {
    "id": "18166",
    "n": "Persephone",
-   "days": 382,
+   "days": 383,
    "age": 3.0,
    "sex": "Female",
    "coat": "Black & white, long hair"
@@ -30,7 +30,7 @@
   {
    "id": "20650",
    "n": "River",
-   "days": 320,
+   "days": 321,
    "age": 1.5,
    "sex": "Female",
    "coat": "Black"
@@ -38,7 +38,7 @@
   {
    "id": "21216",
    "n": "Chili",
-   "days": 304,
+   "days": 305,
    "age": 3.8,
    "sex": "Female",
    "coat": "Black tortoiseshell"
@@ -54,7 +54,7 @@
   {
    "id": "22193",
    "n": "Sampson",
-   "days": 280,
+   "days": 281,
    "age": 2.8,
    "sex": "Male",
    "coat": "Brown tabby & white"
@@ -62,7 +62,7 @@
   {
    "id": "23790",
    "n": "Wyatt",
-   "days": 247,
+   "days": 248,
    "age": 1.7,
    "sex": "Male",
    "coat": "White & black"
@@ -70,7 +70,7 @@
   {
    "id": "23926",
    "n": "Cinnamon",
-   "days": 244,
+   "days": 245,
    "age": 3.2,
    "sex": "Female",
    "coat": "Brown tabby"
@@ -78,7 +78,7 @@
   {
    "id": "24136",
    "n": "Cassia",
-   "days": 240,
+   "days": 241,
    "age": 1.7,
    "sex": "Female",
    "coat": "Apricot, long hair"
@@ -86,7 +86,7 @@
   {
    "id": "25198",
    "n": "Kai",
-   "days": 221,
+   "days": 222,
    "age": 3.6,
    "sex": "Female",
    "coat": "Orange tabby"
@@ -103,15 +103,15 @@
  "buckets": [
   [
    "Under 30 days",
-   95
+   97
   ],
   [
    "30–89 days",
-   115
+   110
   ],
   [
    "90–179 days",
-   30
+   32
   ],
   [
    "180+ days",
@@ -119,12 +119,12 @@
   ]
  ],
  "adult": {
-  "n": 106,
-  "med": 58
+  "n": 110,
+  "med": 59
  },
  "kitten": {
-  "n": 149,
+  "n": 146,
   "med": 34
  },
- "seniors": 14
+ "seniors": 15
 }
