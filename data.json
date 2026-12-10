@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "checked": true,
- "available": 256,
+ "available": 263,
  "cats": [
   {
    "id": "12086",
    "n": "Shamu",
-   "days": 511,
-   "age": 5.6,
+   "days": 512,
+   "age": 5.7,
    "sex": "Male",
    "coat": "Black & white"
   },
   {
    "id": "13380",
    "n": "Yerba",
-   "days": 489,
+   "days": 490,
    "age": 1.7,
    "sex": "Male",
    "coat": "Brown tabby"
@@ -22,23 +22,23 @@
   {
    "id": "18166",
    "n": "Persephone",
-   "days": 383,
-   "age": 3.0,
+   "days": 384,
+   "age": 3.1,
    "sex": "Female",
    "coat": "Black & white, long hair"
   },
   {
    "id": "20650",
    "n": "River",
-   "days": 321,
-   "age": 1.5,
+   "days": 322,
+   "age": 1.6,
    "sex": "Female",
    "coat": "Black"
   },
   {
    "id": "21216",
    "n": "Chili",
-   "days": 305,
+   "days": 307,
    "age": 3.8,
    "sex": "Female",
    "coat": "Black tortoiseshell"
@@ -46,7 +46,7 @@
   {
    "id": "21837",
    "n": "Bee",
-   "days": 289,
+   "days": 291,
    "age": 1.8,
    "sex": "Female",
    "coat": "Brown tabby"
@@ -54,7 +54,7 @@
   {
    "id": "22193",
    "n": "Sampson",
-   "days": 281,
+   "days": 282,
    "age": 2.8,
    "sex": "Male",
    "coat": "Brown tabby & white"
@@ -62,7 +62,7 @@
   {
    "id": "23790",
    "n": "Wyatt",
-   "days": 248,
+   "days": 249,
    "age": 1.7,
    "sex": "Male",
    "coat": "White & black"
@@ -70,7 +70,7 @@
   {
    "id": "23926",
    "n": "Cinnamon",
-   "days": 245,
+   "days": 246,
    "age": 3.2,
    "sex": "Female",
    "coat": "Brown tabby"
@@ -78,7 +78,7 @@
   {
    "id": "24136",
    "n": "Cassia",
-   "days": 241,
+   "days": 242,
    "age": 1.7,
    "sex": "Female",
    "coat": "Apricot, long hair"
@@ -86,7 +86,7 @@
   {
    "id": "25198",
    "n": "Kai",
-   "days": 222,
+   "days": 223,
    "age": 3.6,
    "sex": "Female",
    "coat": "Orange tabby"
@@ -94,7 +94,7 @@
   {
    "id": "25698",
    "n": "Julius",
-   "days": 213,
+   "days": 215,
    "age": 1.6,
    "sex": "Male",
    "coat": "Orange tabby"
@@ -103,11 +103,11 @@
  "buckets": [
   [
    "Under 30 days",
-   97
+   103
   ],
   [
    "30–89 days",
-   110
+   111
   ],
   [
    "90–179 days",
@@ -119,11 +119,11 @@
   ]
  ],
  "adult": {
-  "n": 110,
-  "med": 59
+  "n": 113,
+  "med": 60
  },
  "kitten": {
-  "n": 146,
+  "n": 150,
   "med": 34
  },
  "seniors": 15
