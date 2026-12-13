@@ -1,12 +1,12 @@
 {
  "updated": "2026-12-12",
  "checked": true,
- "available": 257,
+ "available": 243,
  "cats": [
   {
    "id": "12086",
    "n": "Shamu",
-   "days": 514,
+   "days": 515,
    "age": 5.7,
    "sex": "Male",
    "coat": "Black & white"
@@ -14,7 +14,7 @@
   {
    "id": "13380",
    "n": "Yerba",
-   "days": 492,
+   "days": 493,
    "age": 1.7,
    "sex": "Male",
    "coat": "Brown tabby"
@@ -22,7 +22,7 @@
   {
    "id": "18166",
    "n": "Persephone",
-   "days": 386,
+   "days": 387,
    "age": 3.1,
    "sex": "Female",
    "coat": "Black & white, long hair"
@@ -30,7 +30,7 @@
   {
    "id": "20650",
    "n": "River",
-   "days": 324,
+   "days": 325,
    "age": 1.6,
    "sex": "Female",
    "coat": "Black"
@@ -38,7 +38,7 @@
   {
    "id": "21216",
    "n": "Chili",
-   "days": 309,
+   "days": 310,
    "age": 3.8,
    "sex": "Female",
    "coat": "Black tortoiseshell"
@@ -46,7 +46,7 @@
   {
    "id": "21837",
    "n": "Bee",
-   "days": 293,
+   "days": 294,
    "age": 1.8,
    "sex": "Female",
    "coat": "Brown tabby"
@@ -54,7 +54,7 @@
   {
    "id": "22193",
    "n": "Sampson",
-   "days": 284,
+   "days": 285,
    "age": 2.8,
    "sex": "Male",
    "coat": "Brown tabby & white"
@@ -62,7 +62,7 @@
   {
    "id": "23790",
    "n": "Wyatt",
-   "days": 251,
+   "days": 252,
    "age": 1.7,
    "sex": "Male",
    "coat": "White & black"
@@ -70,7 +70,7 @@
   {
    "id": "23926",
    "n": "Cinnamon",
-   "days": 248,
+   "days": 249,
    "age": 3.2,
    "sex": "Female",
    "coat": "Brown tabby"
@@ -78,7 +78,7 @@
   {
    "id": "24136",
    "n": "Cassia",
-   "days": 244,
+   "days": 245,
    "age": 1.7,
    "sex": "Female",
    "coat": "Apricot, long hair"
@@ -86,7 +86,7 @@
   {
    "id": "25198",
    "n": "Kai",
-   "days": 225,
+   "days": 226,
    "age": 3.6,
    "sex": "Female",
    "coat": "Orange tabby"
@@ -94,7 +94,7 @@
   {
    "id": "25698",
    "n": "Julius",
-   "days": 217,
+   "days": 218,
    "age": 1.6,
    "sex": "Male",
    "coat": "Orange tabby"
@@ -103,11 +103,11 @@
  "buckets": [
   [
    "Under 30 days",
-   99
+   84
   ],
   [
    "30–89 days",
-   108
+   109
   ],
   [
    "90–179 days",
@@ -119,12 +119,12 @@
   ]
  ],
  "adult": {
-  "n": 118,
-  "med": 51
+  "n": 115,
+  "med": 60
  },
  "kitten": {
-  "n": 138,
-  "med": 37
+  "n": 128,
+  "med": 39
  },
- "seniors": 16
+ "seniors": 15
 }
