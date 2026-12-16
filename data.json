@@ -1,12 +1,12 @@
 {
  "updated": "2026-12-16",
  "checked": true,
- "available": 222,
+ "available": 234,
  "cats": [
   {
    "id": "12086",
    "n": "Shamu",
-   "days": 518,
+   "days": 519,
    "age": 5.7,
    "sex": "Male",
    "coat": "Black & white"
@@ -14,7 +14,7 @@
   {
    "id": "13380",
    "n": "Yerba",
-   "days": 496,
+   "days": 497,
    "age": 1.7,
    "sex": "Male",
    "coat": "Brown tabby"
@@ -30,7 +30,7 @@
   {
    "id": "20650",
    "n": "River",
-   "days": 328,
+   "days": 329,
    "age": 1.6,
    "sex": "Female",
    "coat": "Black"
@@ -54,7 +54,7 @@
   {
    "id": "22193",
    "n": "Sampson",
-   "days": 288,
+   "days": 289,
    "age": 2.8,
    "sex": "Male",
    "coat": "Brown tabby & white"
@@ -62,7 +62,7 @@
   {
    "id": "23790",
    "n": "Wyatt",
-   "days": 255,
+   "days": 256,
    "age": 1.7,
    "sex": "Male",
    "coat": "White & black"
@@ -70,7 +70,7 @@
   {
    "id": "23926",
    "n": "Cinnamon",
-   "days": 252,
+   "days": 253,
    "age": 3.2,
    "sex": "Female",
    "coat": "Brown tabby"
@@ -86,7 +86,7 @@
   {
    "id": "25198",
    "n": "Kai",
-   "days": 229,
+   "days": 230,
    "age": 3.6,
    "sex": "Female",
    "coat": "Orange tabby"
@@ -103,7 +103,7 @@
  "buckets": [
   [
    "Under 30 days",
-   69
+   80
   ],
   [
    "30–89 days",
@@ -111,7 +111,7 @@
   ],
   [
    "90–179 days",
-   33
+   34
   ],
   [
    "180+ days",
@@ -119,12 +119,12 @@
   ]
  ],
  "adult": {
-  "n": 99,
-  "med": 63
+  "n": 108,
+  "med": 53
  },
  "kitten": {
-  "n": 123,
-  "med": 42
+  "n": 125,
+  "med": 43
  },
  "seniors": 14
 }
