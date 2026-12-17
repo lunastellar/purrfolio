@@ -1,7 +1,7 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "checked": true,
- "available": 234,
+ "available": 227,
  "cats": [
   {
    "id": "12086",
@@ -14,7 +14,7 @@
   {
    "id": "13380",
    "n": "Yerba",
-   "days": 497,
+   "days": 498,
    "age": 1.7,
    "sex": "Male",
    "coat": "Brown tabby"
@@ -22,7 +22,7 @@
   {
    "id": "18166",
    "n": "Persephone",
-   "days": 390,
+   "days": 391,
    "age": 3.1,
    "sex": "Female",
    "coat": "Black & white, long hair"
@@ -30,7 +30,7 @@
   {
    "id": "20650",
    "n": "River",
-   "days": 329,
+   "days": 330,
    "age": 1.6,
    "sex": "Female",
    "coat": "Black"
@@ -38,7 +38,7 @@
   {
    "id": "21216",
    "n": "Chili",
-   "days": 313,
+   "days": 314,
    "age": 3.8,
    "sex": "Female",
    "coat": "Black tortoiseshell"
@@ -46,7 +46,7 @@
   {
    "id": "21837",
    "n": "Bee",
-   "days": 297,
+   "days": 298,
    "age": 1.8,
    "sex": "Female",
    "coat": "Brown tabby"
@@ -54,7 +54,7 @@
   {
    "id": "22193",
    "n": "Sampson",
-   "days": 289,
+   "days": 290,
    "age": 2.8,
    "sex": "Male",
    "coat": "Brown tabby & white"
@@ -78,7 +78,7 @@
   {
    "id": "24136",
    "n": "Cassia",
-   "days": 248,
+   "days": 249,
    "age": 1.7,
    "sex": "Female",
    "coat": "Apricot, long hair"
@@ -94,7 +94,7 @@
   {
    "id": "25698",
    "n": "Julius",
-   "days": 221,
+   "days": 222,
    "age": 1.6,
    "sex": "Male",
    "coat": "Orange tabby"
@@ -103,28 +103,28 @@
  "buckets": [
   [
    "Under 30 days",
-   80
+   75
   ],
   [
    "30–89 days",
-   103
+   101
   ],
   [
    "90–179 days",
-   34
+   33
   ],
   [
    "180+ days",
-   17
+   18
   ]
  ],
  "adult": {
-  "n": 108,
-  "med": 53
+  "n": 106,
+  "med": 54
  },
  "kitten": {
-  "n": 125,
-  "med": 43
+  "n": 120,
+  "med": 44
  },
  "seniors": 14
 }
