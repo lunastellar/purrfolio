@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "checked": true,
- "available": 170,
+ "available": 156,
  "cats": [
   {
    "id": "12086",
    "n": "Shamu",
-   "days": 532,
+   "days": 533,
    "age": 5.7,
    "sex": "Male",
    "coat": "Black & white"
@@ -14,7 +14,7 @@
   {
    "id": "13380",
    "n": "Yerba",
-   "days": 510,
+   "days": 511,
    "age": 1.7,
    "sex": "Male",
    "coat": "Brown tabby"
@@ -22,7 +22,7 @@
   {
    "id": "18166",
    "n": "Persephone",
-   "days": 403,
+   "days": 405,
    "age": 3.1,
    "sex": "Female",
    "coat": "Black & white, long hair"
@@ -30,7 +30,7 @@
   {
    "id": "20650",
    "n": "River",
-   "days": 342,
+   "days": 343,
    "age": 1.6,
    "sex": "Female",
    "coat": "Black"
@@ -38,7 +38,7 @@
   {
    "id": "21216",
    "n": "Chili",
-   "days": 326,
+   "days": 327,
    "age": 3.8,
    "sex": "Female",
    "coat": "Black tortoiseshell"
@@ -46,7 +46,7 @@
   {
    "id": "21837",
    "n": "Bee",
-   "days": 310,
+   "days": 311,
    "age": 1.9,
    "sex": "Female",
    "coat": "Brown tabby"
@@ -54,7 +54,7 @@
   {
    "id": "22193",
    "n": "Sampson",
-   "days": 302,
+   "days": 303,
    "age": 2.8,
    "sex": "Male",
    "coat": "Brown tabby & white"
@@ -62,23 +62,15 @@
   {
    "id": "23790",
    "n": "Wyatt",
-   "days": 269,
+   "days": 270,
    "age": 1.7,
    "sex": "Male",
    "coat": "White & black"
   },
   {
-   "id": "23926",
-   "n": "Cinnamon",
-   "days": 266,
-   "age": 3.2,
-   "sex": "Female",
-   "coat": "Brown tabby"
-  },
-  {
    "id": "24136",
    "n": "Cassia",
-   "days": 261,
+   "days": 263,
    "age": 1.7,
    "sex": "Female",
    "coat": "Apricot, long hair"
@@ -86,7 +78,7 @@
   {
    "id": "25198",
    "n": "Kai",
-   "days": 242,
+   "days": 244,
    "age": 3.7,
    "sex": "Female",
    "coat": "Orange tabby"
@@ -94,24 +86,32 @@
   {
    "id": "26048",
    "n": "Athena",
-   "days": 216,
+   "days": 217,
    "age": 4.6,
    "sex": "Female",
    "coat": "Grey tabby"
+  },
+  {
+   "id": "26050",
+   "n": "Luna",
+   "days": 217,
+   "age": 4.6,
+   "sex": "Female",
+   "coat": "Black tortoiseshell"
   }
  ],
  "buckets": [
   [
    "Under 30 days",
-   55
+   49
   ],
   [
    "30–89 days",
-   57
+   53
   ],
   [
    "90–179 days",
-   38
+   34
   ],
   [
    "180+ days",
@@ -119,12 +119,12 @@
   ]
  ],
  "adult": {
-  "n": 95,
-  "med": 66
+  "n": 89,
+  "med": 70
  },
  "kitten": {
-  "n": 74,
-  "med": 53
+  "n": 67,
+  "med": 55
  },
- "seniors": 9
+ "seniors": 8
 }
