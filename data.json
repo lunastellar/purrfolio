@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "checked": true,
- "available": 156,
+ "available": 159,
  "cats": [
   {
    "id": "12086",
    "n": "Shamu",
-   "days": 533,
+   "days": 534,
    "age": 5.7,
    "sex": "Male",
    "coat": "Black & white"
@@ -14,7 +14,7 @@
   {
    "id": "13380",
    "n": "Yerba",
-   "days": 511,
+   "days": 512,
    "age": 1.7,
    "sex": "Male",
    "coat": "Brown tabby"
@@ -30,7 +30,7 @@
   {
    "id": "20650",
    "n": "River",
-   "days": 343,
+   "days": 344,
    "age": 1.6,
    "sex": "Female",
    "coat": "Black"
@@ -38,7 +38,7 @@
   {
    "id": "21216",
    "n": "Chili",
-   "days": 327,
+   "days": 328,
    "age": 3.8,
    "sex": "Female",
    "coat": "Black tortoiseshell"
@@ -46,7 +46,7 @@
   {
    "id": "21837",
    "n": "Bee",
-   "days": 311,
+   "days": 312,
    "age": 1.9,
    "sex": "Female",
    "coat": "Brown tabby"
@@ -54,7 +54,7 @@
   {
    "id": "22193",
    "n": "Sampson",
-   "days": 303,
+   "days": 304,
    "age": 2.8,
    "sex": "Male",
    "coat": "Brown tabby & white"
@@ -62,7 +62,7 @@
   {
    "id": "23790",
    "n": "Wyatt",
-   "days": 270,
+   "days": 271,
    "age": 1.7,
    "sex": "Male",
    "coat": "White & black"
@@ -86,7 +86,7 @@
   {
    "id": "26048",
    "n": "Athena",
-   "days": 217,
+   "days": 218,
    "age": 4.6,
    "sex": "Female",
    "coat": "Grey tabby"
@@ -94,7 +94,7 @@
   {
    "id": "26050",
    "n": "Luna",
-   "days": 217,
+   "days": 218,
    "age": 4.6,
    "sex": "Female",
    "coat": "Black tortoiseshell"
@@ -103,15 +103,15 @@
  "buckets": [
   [
    "Under 30 days",
-   49
+   55
   ],
   [
    "30–89 days",
-   53
+   52
   ],
   [
    "90–179 days",
-   34
+   32
   ],
   [
    "180+ days",
@@ -119,12 +119,12 @@
   ]
  ],
  "adult": {
-  "n": 89,
-  "med": 70
+  "n": 93,
+  "med": 67
  },
  "kitten": {
-  "n": 67,
-  "med": 55
+  "n": 66,
+  "med": 54
  },
- "seniors": 8
+ "seniors": 6
 }
